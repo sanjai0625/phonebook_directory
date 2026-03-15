@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phonebook Directory</title>
+  <meta name="description" content="A fast, searchable phonebook directory backed by MongoDB. Add, search, and manage contacts with ease." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- ── Background decoration ─────────────────────────────────────── -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+
+  <!-- ── App shell ─────────────────────────────────────────────────── -->
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="logo-group">
+          <span class="logo-icon" aria-hidden="true">📖</span>
+          <div>
+            <h1 class="app-title">Phonebook Directory</h1>
+            <p class="app-subtitle">Fast · Searchable · Alphabetised</p>
+          </div>
+        </div>
+        <div class="header-badge" id="totalBadge" title="Total contacts in database">
+          <span id="totalCount">—</span>
+          <span class="badge-label">contacts</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="app-main">
+
+      <!-- ── Add Contact Card ──────────────────────────────────── -->
+      <section class="card" aria-labelledby="formTitle">
+        <h2 class="card-title" id="formTitle">
+          <span class="card-title-icon" aria-hidden="true">➕</span>
+          Add New Contact
+        </h2>
+
+        <form id="addForm" class="add-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nameInput" class="form-label">Full Name</label>
+              <input
+                id="nameInput"
+                type="text"
+                class="form-input"
+                placeholder="e.g. Jane Doe"
+                maxlength="120"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="phoneInput" class="form-label">Phone Number</label>
+              <input
+                id="phoneInput"
+                type="tel"
+                class="form-input"
+                placeholder="e.g. +1 800 555-1234"
+                maxlength="30"
+                autocomplete="tel"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn--primary" id="addBtn">
+              <span class="btn-icon" aria-hidden="true">+</span>
+              Add Contact
+            </button>
+          </div>
+          <div id="formError" class="form-error" role="alert" aria-live="polite"></div>
+          <div id="formSuccess" class="form-success" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- ── Directory Card ───────────────────────────────────── -->
+      <section class="card" aria-labelledby="dirTitle">
+        <div class="dir-header">
+          <h2 class="card-title" id="dirTitle">
+            <span class="card-title-icon" aria-hidden="true">🔍</span>
+            Directory
+          </h2>
+          <div class="search-wrapper">
+            <span class="search-icon" aria-hidden="true">🔎</span>
+            <input
+              id="searchInput"
+              type="search"
+              class="search-input"
+              placeholder="Search by name…"
+              aria-label="Search contacts by name"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Loading spinner -->
+        <div id="loadingSpinner" class="spinner-wrap hidden" role="status" aria-label="Loading contacts">
+          <div class="spinner"></div>
+          <span class="spinner-text">Fetching contacts…</span>
+        </div>
+
+        <!-- Empty state -->
+        <div id="emptyState" class="empty-state hidden" role="status">
+          <span class="empty-icon" aria-hidden="true">📭</span>
+          <p>No contacts found.</p>
+        </div>
+
+        <!-- Data table -->
+        <div class="table-wrap" id="tableWrap">
+          <table class="contacts-table" id="contactsTable" aria-label="Contacts directory">
+            <thead>
+              <tr>
+                <th scope="col" class="col-index">#</th>
+                <th scope="col" class="col-name">Name</th>
+                <th scope="col" class="col-phone">Phone Number</th>
+                <th scope="col" class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="contactsBody">
+              <!-- rows injected by app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Load More -->
+        <div class="load-more-wrap" id="loadMoreWrap">
+          <button
+            id="loadMoreBtn"
+            class="btn btn--secondary hidden"
+            aria-label="Load more contacts"
+          >
+            Load More
+            <span class="btn-icon" aria-hidden="true">↓</span>
+          </button>
+          <p id="allLoadedMsg" class="all-loaded hidden">✅ All contacts loaded</p>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Phonebook Directory &bull; Powered by Flask &amp; MongoDB</p>
+    </footer>
+
+  </div><!-- /.app-wrapper -->
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
